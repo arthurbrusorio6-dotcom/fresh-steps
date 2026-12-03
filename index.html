@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fresh Steps Compiègne : nettoyage de sneakers et chaussures, 15 € la paire.">
+  <title>Fresh Steps — Compiègne</title>
+
+  <style>
+    :root {
+      --fond: #f4f3ef;
+      --noir: #171916;
+      --vert: #b8f36b;
+      --gris: #6b6e68;
+      --blanc: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--noir);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    header {
+      padding: 18px 6%;
+      background: var(--noir);
+      color: var(--blanc);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 410px;
+      padding: 75px 6%;
+      background: var(--noir);
+      color: var(--blanc);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "👟";
+      position: absolute;
+      right: 6%;
+      top: 40px;
+      font-size: clamp(130px, 27vw, 320px);
+      opacity: 0.12;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: var(--vert);
+      color: var(--noir);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -4px;
+    }
+
+    .hero p {
+      max-width: 460px;
+      margin: 22px 0;
+      color: #d4d6d1;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 19px;
+      border-radius: 6px;
+      background: var(--vert);
+      color: var(--noir);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    main {
+      width: min(1100px, 88%);
+      margin: 38px auto;
+    }
+
+    section {
+      margin-bottom: 22px;
+      padding: 30px;
+      border-radius: 12px;
+      background: var(--blanc);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: -1px;
+    }
+
+    .intro {
+      margin-top: 0;
+      color: var(--gris);
+    }
+
+    .materials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .material {
+      min-height: 125px;
+      padding: 18px;
+      border-radius: 9px;
+      background: var(--fond);
+    }
+
+    .material h3 {
+      margin: 0 0 7px;
+      font-size: 1.05rem;
+    }
+
+    .material p {
+      margin: 0;
+      color: var(--gris);
+      font-size: 0.95rem;
+    }
+
+    .price-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 22px;
+      border-radius: 9px;
+      background: var(--noir);
+      color: var(--blanc);
+    }
+
+    .price {
+      color: var(--vert);
+      font-size: 2rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 17px;
+      border-left: 5px solid var(--vert);
+      border-radius: 5px;
+      background: var(--fond);
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td {
+      padding: 12px 0;
+      border-bottom: 1px solid #e8e8e3;
+    }
+
+    td:last-child {
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .contact {
+      text-align: center;
+      background: var(--vert);
+    }
+
+    .contact p {
+      margin-bottom: 20px;
+    }
+
+    .contact .button {
+      background: var(--noir);
+      color: var(--blanc);
+    }
+
+    footer {
+      padding: 22px;
+      background: var(--noir);
+      color: #d4d6d1;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 65px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      section {
+        padding: 22px;
+      }
+
+      .price-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="logo">FRESH STEPS</div>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tag">Compiègne & alentours</span>
+      <h1>Des paires<br>plus clean.</h1>
+      <p>Nettoyage de chaussures, directement chez toi. Simple, soigné, sans prise de tête.</p>
+      <a class="button" href="#tarif">Voir le tarif</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="chaussures">
+      <h2>Ce que je prends en charge</h2>
+      <p class="intro">Nettoyage adapté à la matière de chaque paire.</p>
+
+      <div class="materials">
+        <article class="material">
+          <h3>Toile & mesh</h3>
+          <p>Converse, baskets en toile et chaussures de running, comme les On Cloudmonster.</p>
+        </article>
+
+        <article class="material">
+          <h3>Cuir synthétique</h3>
+          <p>Nettoyage doux de la surface, sans produit abrasif.</p>
+        </article>
+
+        <article class="material">
+          <h3>Cuir lisse</h3>
+          <p>Entretien délicat pour nettoyer sans agresser le cuir.</p>
+        </article>
+
+        <article class="material">
+          <h3>Daim & nubuck</h3>
+          <p>Nettoyage prudent avec des gestes et outils adaptés à la matière.</p>
+        </article>
+
+        <article class="material">
+          <h3>Semelles & détails</h3>
+          <p>Semelles, lacets et petits détails inclus dans le nettoyage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tarif">
+      <h2>Le tarif</h2>
+      <div class="price-box">
+        <div>
+          <strong>Une paire, un prix.</strong><br>
+          Lacets et petits détails compris.
+        </div>
+        <div class="price">15 €</div>
+      </div>
+
+      <div class="notice">
+        <strong>À savoir : il faut laisser sécher les chaussures.</strong>
+        Elles ne peuvent pas être portées juste après le nettoyage. Prévois en général
+        <b>12 à 24 heures de séchage</b>. Le délai peut être plus long selon la matière,
+        l’humidité de la chaussure et les conditions de séchage.
+      </div>
+    </section>
+
+    <section>
+      <h2>Horaires</h2>
+      <table>
+        <tr><td>Mercredi</td><td>14 h – 16 h</td></tr>
+        <tr><td>Samedi</td><td>14 h – 18 h</td></tr>
+        <tr><td>Dimanche</td><td>10 h – 12 h<br>14 h – 18 h</td></tr>
+      </table>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>On se parle ?</h2>
+      <p>Déplacement sur Compiègne. Écris-moi pour poser une question.</p>
+      <a class="button"
+         href="mailto:arthurbrusorio6@gmail.com?subject=Fresh%20Steps%20-%20Nettoyage%20de%20chaussures">
+        Envoyer un e-mail
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    FRESH STEPS · Compiègne
+  </footer>
+</body>
+</html>
